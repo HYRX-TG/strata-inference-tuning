@@ -35,7 +35,7 @@
 
 **基线（原配置）已经是最优**：decode 71 tok/s、prefill 1750-2000 tok/s，引擎自动开启了 Blackwell 架构的全部 12 个性能开关、MTP 投机解码、专家缓存、KV int8 分层驻留。
 
-**真正的性能天花板来自引擎架构**：换用专为 Blackwell 设计的 Basalt 引擎（NVFP4 量化 + DFlash2 投机解码），同样硬件可达 164 tok/s（+130%）——见 [`docs/06-next-step-basalt.md`](docs/06-next-step-basalt.md)。
+**真正的性能天花板来自引擎架构**：换用专为 Blackwell 设计的 Basalt 引擎（NVFP4 量化 + DFlash2 投机解码），同样硬件**实测热态 120-155 tok/s，峰值 181.7 tok/s（+70%~118%）**——见 [`docs/07-basalt-migration-results.md`](docs/07-basalt-migration-results.md)。
 
 ---
 
@@ -67,7 +67,8 @@ strata-inference-tuning/
 │   ├── 03-optimization-hypotheses.md  # 第3步：提出优化假设
 │   ├── 04-experiment-results.md       # 第4步：实测验证与失败分析
 │   ├── 05-conclusions.md              # 第5步：结论与方法论
-│   └── 06-next-step-basalt.md         # 第6步：真正的出路——换引擎
+│   ├── 06-next-step-basalt.md         # 第6步：真正的出路——换引擎
+│   └── 07-basalt-migration-results.md # 第7步：Basalt 迁移实测（120-155 tok/s）
 ├── scripts/                           # 可复用的诊断脚本
 │   ├── parse_metrics.py               # 解析引擎 metrics JSON
 │   ├── probe_engine.sh                # 探测引擎参数与后端
@@ -114,7 +115,7 @@ bash scripts/run_benchmark.sh http://127.0.0.1:8080
 
 ### 3. 阅读完整分析
 
-按顺序阅读 [`docs/`](docs/) 下的 6 篇文档，从环境探测到最终结论。
+按顺序阅读 [`docs/`](docs/) 下的 7 篇文档，从环境探测到换引擎实测的完整闭环。
 
 ---
 
