@@ -35,7 +35,7 @@
 
 **基线（原配置）已经是最优**：decode 71 tok/s、prefill 1750-2000 tok/s，引擎自动开启了 Blackwell 架构的全部 12 个性能开关、MTP 投机解码、专家缓存、KV int8 分层驻留。
 
-**真正的性能天花板来自引擎架构**：换用专为 Blackwell 设计的 Basalt 引擎（NVFP4 量化 + DFlash2 投机解码），同样硬件**实测热态 120-155 tok/s，峰值 181.7 tok/s（+70%~118%）**——见 [`docs/07-basalt-migration-results.md`](docs/07-basalt-migration-results.md)。
+**真正的性能天花板来自引擎架构**：换用专为 Blackwell 设计的 Basalt 引擎（NVFP4 量化 + DFlash2 投机解码），同样硬件**实测热态 110-155 tok/s，峰值 181.7 tok/s（+70%~118%）**——见 [`docs/07-basalt-migration-results.md`](docs/07-basalt-migration-results.md)。
 
 ---
 
@@ -68,7 +68,7 @@ strata-inference-tuning/
 │   ├── 04-experiment-results.md       # 第4步：实测验证与失败分析
 │   ├── 05-conclusions.md              # 第5步：结论与方法论
 │   ├── 06-next-step-basalt.md         # 第6步：真正的出路——换引擎
-│   └── 07-basalt-migration-results.md # 第7步：Basalt 迁移实测（120-155 tok/s）
+│   └── 07-basalt-migration-results.md # 第7步：Basalt 迁移实测（110-155 tok/s）
 ├── scripts/                           # 可复用的诊断脚本
 │   ├── parse_metrics.py               # 解析引擎 metrics JSON
 │   ├── probe_engine.sh                # 探测引擎参数与后端
