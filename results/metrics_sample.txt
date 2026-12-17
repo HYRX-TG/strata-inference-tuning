@@ -1,0 +1,41 @@
+﻿=== ENGINE ===
+model: qwen4-35b-a3b-compact
+max_context: 262144
+kv: int8
+kv_resident: 20480
+spec: 12
+mtp_max: 3
+lookup: 3
+drafting: mtp
+vram_free_mib: 1072
+arena_mib: 11610
+expert_cache_mib: 5795
+pcie_frac: 0.10
+spec_min_p: 0.00
+prefill_cap: 4096
+=== REQUESTS (last 8) ===
+gen=534 prompt=65743 reused=64706 decode_tok_s=59.9 ttft=1.065s hit=0.514 drafts=288/336
+gen=80 prompt=64627 reused=63233 decode_tok_s=58.0 ttft=1.29s hit=0.596 drafts=49/54
+gen=409 prompt=63238 reused=59367 decode_tok_s=62.1 ttft=2.649s hit=0.54 drafts=238/306
+gen=333 prompt=59035 reused=57233 decode_tok_s=67.2 ttft=1.494s hit=0.544 drafts=212/258
+gen=337 prompt=56897 reused=54150 decode_tok_s=63.6 ttft=1.943s hit=0.54 drafts=208/270
+gen=312 prompt=53839 reused=53637 decode_tok_s=69.6 ttft=0.591s hit=0.569 drafts=202/238
+gen=158 prompt=53480 reused=53420 decode_tok_s=61.5 ttft=0.642s hit=0.547 drafts=92/122
+gen=195 prompt=53226 reused=53152 decode_tok_s=50.4 ttft=0.467s hit=0.555 drafts=107/153
+=== LIVE ===
+{
+ "state": "idle",
+ "queued": 0,
+ "phase": null,
+ "prompt_tokens": null,
+ "prompt_read": null,
+ "prompt_total": null,
+ "generated": null,
+ "max_tokens": null,
+ "elapsed_s": null,
+ "tok_s": null,
+ "tok_s_mean": null,
+ "prefill_tok_s_mean": null,
+ "reused": null,
+ "tok_s_window_s": null
+}

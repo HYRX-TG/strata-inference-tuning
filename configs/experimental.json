@@ -1,0 +1,42 @@
+{
+  "_comment": "Experimental config used in the failed optimization test (see docs/04). KEPT FOR REPRODUCIBILITY ONLY — DO NOT USE IN PRODUCTION.",
+  "_result": "REGRESSION: decode -49%, prefill -52%. See docs/04-experiment-results.md.",
+  "exe": "component:strata-q4-lite",
+  "args": [
+    "--pack", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/pack",
+    "--native", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/Compact.gguf",
+    "--native-dense-gguf", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/Compact.gguf",
+    "--ple-gguf", "<MODELS_DIR>/qwen4-35B-A3B-PLE-Q4.gguf",
+    "--expert-profile", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/profile.bin",
+    "--ple-io", "direct",
+    "--expert-cache", "auto",
+    "--kv-grow",
+    "--prefill", "auto:16384",
+    "--kv", "int8",
+    "--spec", "4",
+    "--spec-long-ctx", "0",
+    "--max-context", "262144",
+    "--kv-resident", "20480",
+    "--vram-elastic",
+    "--conversation-cache-mib", "2048",
+    "--conversation-cache-slots", "2",
+    "--conversation-cache-min-free-mib", "1024"
+  ],
+  "port": 8081,
+  "host": "127.0.0.1",
+  "env": {
+    "STRATA_PREFILL_CPU_SHARE": "auto",
+    "STRATA_ADAPT_OVERLAP": "1"
+  },
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 4,
+  "model_name": "qwen4-35b-a3b-compact",
+  "_changes_from_baseline": [
+    "--prefill 4096 -> auto:16384",
+    "--spec 2 -> 4",
+    "added --spec-long-ctx 0",
+    "added --vram-elastic",
+    "added --conversation-cache-mib/slots/min-free-mib",
+    "added STRATA_ADAPT_OVERLAP=1"
+  ]
+}

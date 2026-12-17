@@ -1,0 +1,34 @@
+# 模型权重（体积巨大，绝不入库）
+*.gguf
+*.strata
+*.basalt
+*.safetensors
+*.bin
+*.pt
+*.onnx
+models/
+weights/
+
+# 敏感数据（日志可能含 IP/路径）
+*.engine.log
+engine_*.log
+*_raw.txt
+credentials*
+.git-credentials
+
+# 临时文件与缓存
+__pycache__/
+*.pyc
+*.prog
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 环境与依赖
+.venv/
+venv/
+node_modules/
+
+# IDE
+.vscode/
+.idea/

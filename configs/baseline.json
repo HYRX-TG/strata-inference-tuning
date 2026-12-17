@@ -1,0 +1,36 @@
+{
+  "_comment": "Original production config (de-identified). This is the empirically optimal configuration for RTX 5070 Ti Laptop 12GB.",
+  "exe": "component:strata-q4-lite",
+  "args": [
+    "--pack", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/pack",
+    "--native", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/Compact.gguf",
+    "--native-dense-gguf", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/Compact.gguf",
+    "--ple-gguf", "<MODELS_DIR>/qwen4-35b-a3b/Qwen4-35B-A3B-PLE-Q4.gguf",
+    "--expert-profile", "<MODELS_DIR>/qwen4-35b-a3b/main/compact/profile.bin",
+    "--ple-io", "direct",
+    "--expert-cache", "auto",
+    "--kv-grow",
+    "--prefill", "4096",
+    "--kv", "int8",
+    "--spec", "2",
+    "--max-context", "262144",
+    "--kv-resident", "20480"
+  ],
+  "port": 8080,
+  "host": "127.0.0.1",
+  "drafting": "off",
+  "env": {
+    "STRATA_PREFILL_CPU_SHARE": "auto"
+  },
+  "effort": "off",
+  "thinking": "off",
+  "qwen4_mtp": "<MODELS_DIR>/qwen4-35b-a3b/main/compact/mtp/rt",
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 2,
+  "model_name": "qwen4-35b-a3b-compact",
+  "arch": "qwen4exp_q4_lite",
+  "_notes": {
+    "deidentification": "Absolute paths replaced with <MODELS_DIR>. No hostnames/IPs/usernames retained.",
+    "effective_spec": "Although config says --spec 2, the engine actually runs spec window depth 12 (see /metrics) with --spec-long-ctx 3072."
+  }
+}
