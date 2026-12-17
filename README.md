@@ -157,3 +157,14 @@ MIT License - 详见 [LICENSE](LICENSE)
 **如果这个项目帮你少走弯路，请点一个 ⭐**
 
 </div>
+
+<!-- RELATED-PROJECTS-BLOCK -->
+
+---
+
+## 相关项目
+
+- **qwen3-medical-sft** — 微调实战（本项目调优的对象所属的上游环节）
+- **embroidery-agent** — 本地模型部署的 Agent 应用案例
+- **aiops-roadmap** — LLM 落地生产环境的另一实战
+- [个人主页与项目索引](https://github.com/HYRX-TG/HYRX-TG) · [技术博客](https://hyrx-tg.github.io/)
