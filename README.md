@@ -68,7 +68,8 @@ strata-inference-tuning/
 │   ├── 04-experiment-results.md       # 第4步：实测验证与失败分析
 │   ├── 05-conclusions.md              # 第5步：结论与方法论
 │   ├── 06-next-step-basalt.md         # 第6步：真正的出路——换引擎
-│   └── 07-basalt-migration-results.md # 第7步：Basalt 迁移实测（110-155 tok/s）
+│   ├── 07-basalt-migration-results.md # 第7步：Basalt 迁移实测（110-155 tok/s）
+│   └── 08-context-length-tradeoff.md  # 第8步：256K vs 512K 上下文速度权衡
 ├── scripts/                           # 可复用的诊断脚本
 │   ├── parse_metrics.py               # 解析引擎 metrics JSON
 │   ├── probe_engine.sh                # 探测引擎参数与后端
@@ -115,7 +116,7 @@ bash scripts/run_benchmark.sh http://127.0.0.1:8080
 
 ### 3. 阅读完整分析
 
-按顺序阅读 [`docs/`](docs/) 下的 7 篇文档，从环境探测到换引擎实测的完整闭环。
+按顺序阅读 [`docs/`](docs/) 下的 8 篇文档，从环境探测到换引擎、上下文权衡的完整闭环。
 
 ---
 
